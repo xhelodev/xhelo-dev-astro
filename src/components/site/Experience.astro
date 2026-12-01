@@ -1,0 +1,45 @@
+---
+// Experience timeline for technical recruiters.
+import { Icon } from "astro-icon/components";
+import type { Dictionary } from "../../lib/i18n";
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="experiencia" aria-labelledby="experiencia-heading" class="flex flex-col gap-gutter-lg border-t border-border pt-12">
+  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <h2 id="experiencia-heading" class="font-headline text-headline-lg">{t.experience.heading}</h2>
+      <p class="font-body text-body-md text-muted-foreground">{t.experience.subheading}</p>
+    </div>
+    <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+      <Icon name="material-symbols:description" class="text-[18px]" aria-hidden="true" />
+      <span>{t.experience.cvLink}</span>
+    </a>
+  </div>
+
+  <div class="flex flex-col gap-gutter-lg">
+    {
+      t.experience.roles.map((role, index) => (
+        <article class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md p-gutter-lg rounded-lg bg-card border border-border">
+          <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+            <span class:list={["font-mono text-mono-sm tabular-nums", index === 0 ? "text-tertiary" : "text-muted-foreground"]}>
+              {role.period}
+            </span>
+            <h3 class="font-headline text-headline-sm">{role.title}</h3>
+            <span class="font-body text-body-sm text-muted-foreground">{role.org}</span>
+          </div>
+          <ul class="md:col-span-7 flex flex-col gap-gutter-sm font-body text-body-md text-muted-foreground list-disc pl-5">
+            {role.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

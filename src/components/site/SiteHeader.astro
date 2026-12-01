@@ -1,0 +1,159 @@
+---
+// Top utility + navigation bar: 16-Bit Radio toggle, primary nav, ES/EN, theme.
+import { Icon } from "astro-icon/components";
+import LofiPlayer from "../LofiPlayer.astro";
+import type { Dictionary, Lang } from "../../lib/i18n";
+import { langPath } from "../../lib/i18n";
+
+interface Props {
+  t: Dictionary;
+  lang: Lang;
+}
+
+const { t, lang } = Astro.props;
+
+const navItems = [
+  { label: t.header.nav.proyectos, href: "#proyectos" },
+  { label: t.header.nav.experiencia, href: "#experiencia" },
+  { label: t.header.nav.servicios, href: "#servicios" },
+  { label: t.header.nav.stack, href: "#stack" },
+];
+
+const langs: Array<{ id: Lang; label: string }> = [
+  { id: "es", label: "ES" },
+  { id: "en", label: "EN" },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-border bg-background">
+  <div class="max-w-4xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+    <!-- Signature 16-Bit Radio utility -->
+    <button
+      id="radio-toggle"
+      type="button"
+      aria-label={t.header.radio.aria}
+      aria-expanded="false"
+      aria-controls="lofi-panel"
+      class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm border border-border bg-card text-muted-foreground hover:text-foreground transition-colors duration-120 ease-out"
+    >
+      <Icon name="material-symbols:graphic-eq" class="text-[16px] text-primary" aria-hidden="true" />
+      <span class="font-mono text-mono-sm whitespace-nowrap">{t.header.radio.label}</span>
+      <span
+        id="radio-state"
+        data-off={t.header.radio.off}
+        data-live={t.header.radio.live}
+        class="font-mono text-mono-sm text-outline whitespace-nowrap"
+      >{t.header.radio.off}</span>
+    </button>
+
+    <!-- Primary navigation -->
+    <nav aria-label={lang === "en" ? "Main navigation" : "Navegación principal"} class="hidden md:flex items-center gap-gutter-lg">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="font-label text-label-md text-muted-foreground hover:text-foreground transition-colors duration-120 ease-out"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Language & theme controls -->
+    <div class="flex items-center gap-gutter-sm">
+      <nav class="inline-flex items-center rounded-sm border border-border bg-card p-0.5" aria-label={lang === "en" ? "Language" : "Idioma"}>
+        {
+          langs.map((item) => (
+            <a
+              href={langPath(item.id)}
+              hreflang={item.id}
+              aria-current={item.id === lang ? "true" : undefined}
+              class:list={[
+                "px-2 py-0.5 rounded-sm font-mono text-mono-sm transition-colors duration-120 ease-out",
+                item.id === lang
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label={t.header.themeToggle.aria}
+        class="inline-flex items-center justify-center size-9 rounded-md border border-border bg-card text-muted-foreground transition-colors duration-120 ease-out hover:bg-muted hover:text-foreground"
+      >
+        <Icon id="theme-icon-light" name="material-symbols:light-mode" class="text-[18px]" aria-hidden="true" />
+        <Icon id="theme-icon-dark" name="material-symbols:dark-mode" class="text-[18px] hidden" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- 16-Bit Radio panel: revealed by the header toggle -->
+  <div id="lofi-panel" class="hidden border-t border-border">
+    <LofiPlayer />
+  </div>
+</header>
+
+<script>
+  // Theme: `.dark` on <html>, persisted; icons reflect target state like the mock.
+  function applyTheme(dark: boolean) {
+    document.documentElement.classList.toggle("dark", dark);
+    const lightIcon = document.getElementById("theme-icon-light");
+    const darkIcon = document.getElementById("theme-icon-dark");
+    if (lightIcon && darkIcon) {
+      lightIcon.classList.toggle("hidden", !dark);
+      darkIcon.classList.toggle("hidden", dark);
+    }
+  }
+
+  function initTheme() {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    const stored = localStorage.getItem("theme");
+    const dark = stored ? stored === "dark" : true;
+    applyTheme(dark);
+    if (btn.dataset.themeBound) return;
+    btn.dataset.themeBound = "true";
+    btn.addEventListener("click", () => {
+      const nextDark = !document.documentElement.classList.contains("dark");
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+      applyTheme(nextDark);
+    });
+  }
+
+  // 16-Bit Radio: first click reveals the player panel and requests playback;
+  // subsequent clicks toggle playback. The label follows real player state.
+  function initRadio() {
+    const btn = document.getElementById("radio-toggle");
+    const state = document.getElementById("radio-state");
+    const panel = document.getElementById("lofi-panel");
+    if (!btn || !state || !panel) return;
+    if (btn.dataset.radioBound) return;
+    btn.dataset.radioBound = "true";
+    btn.addEventListener("click", () => {
+      const revealing = panel.classList.contains("hidden");
+      if (revealing) {
+        panel.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      }
+      document.dispatchEvent(new CustomEvent("lofi:toggle"));
+    });
+    document.addEventListener("lofi:state", (event) => {
+      const detail = (event as CustomEvent<{ playing?: boolean }>).detail;
+      const playing = Boolean(detail?.playing);
+      state.textContent = playing
+        ? (state.dataset.live ?? "— LIVE")
+        : (state.dataset.off ?? "— OFF");
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    initTheme();
+    initRadio();
+  });
+</script>

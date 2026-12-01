@@ -1,0 +1,80 @@
+---
+// Featured case studies: proof for recruiters and freelance clients.
+import { Icon } from "astro-icon/components";
+import Badge from "../ui/badge.astro";
+import Card from "../ui/card.astro";
+import type { Dictionary } from "../../lib/i18n";
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const [featured, ...rest] = t.projects.cases;
+---
+
+<section id="proyectos" aria-labelledby="proyectos-heading" class="flex flex-col gap-gutter-lg border-t border-border pt-12">
+  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <h2 id="proyectos-heading" class="font-headline text-headline-lg">{t.projects.heading}</h2>
+      <p class="font-body text-body-md text-muted-foreground">{t.projects.subheading}</p>
+    </div>
+    <span class="font-mono text-mono-sm text-muted-foreground">{t.projects.count}</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+    <!-- Featured case study (full width) -->
+    <article class="md:col-span-2 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-card border border-border">
+      <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-primary">{featured.kicker}</span>
+          <h3 class="font-headline text-headline-md">{featured.title}</h3>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <Badge variant="metric">{featured.metric}</Badge>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <p class="font-body text-body-md text-muted-foreground text-pretty">
+          <strong class="text-foreground font-medium">{featured.challengeLabel}</strong>
+          {featured.challenge}
+        </p>
+        <p class="font-body text-body-md text-muted-foreground text-pretty">
+          <strong class="text-foreground font-medium">{featured.solutionLabel}</strong>
+          {featured.solution}
+        </p>
+      </div>
+
+      <footer class="pt-gutter-sm border-t border-border flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          {featured.tags.map((tag) => <Badge variant="tag">{tag}</Badge>)}
+        </div>
+        <a href="#contacto" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline">
+          <span>{featured.cta}</span>
+          <Icon name="material-symbols:arrow-outward" class="text-[16px]" aria-hidden="true" />
+        </a>
+      </footer>
+    </article>
+
+    {
+      rest.map((item) => (
+        <Card interactive href="#contacto">
+          <header class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-primary">{item.kicker}</span>
+              <span class="font-mono text-mono-sm text-tertiary tabular-nums">{item.metric}</span>
+            </div>
+            <h3 class="font-headline text-headline-sm">{item.title}</h3>
+          </header>
+          <p class="font-body text-body-md text-muted-foreground text-pretty">{item.description}</p>
+          <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+            {item.tags.map((tag) => (
+              <Badge variant="tag">{tag}</Badge>
+            ))}
+          </div>
+        </Card>
+      ))
+    }
+  </div>
+</section>

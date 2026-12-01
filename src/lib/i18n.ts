@@ -171,7 +171,10 @@ export const es = {
     tagline: "Built with passion for code, cryptography, and decentralized systems.",
     brand: "xhelo.dev · 2026",
   },
-} as const;
+};
+
+// NOTE: intentionally NOT `as const` — Dictionary must widen strings so the
+// English dictionary can differ from the Spanish literals.
 
 export type Dictionary = typeof es;
 

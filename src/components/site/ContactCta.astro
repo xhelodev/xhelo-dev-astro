@@ -1,0 +1,64 @@
+---
+// Frictionless conversion: copy email + direct message.
+import { Icon } from "astro-icon/components";
+import Button from "../ui/button.astro";
+import type { Dictionary } from "../../lib/i18n";
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section
+  id="contacto"
+  aria-labelledby="contacto-heading"
+  class="p-gutter-lg rounded-lg bg-secondary border border-border flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg"
+>
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 id="contacto-heading" class="font-headline text-headline-md">{t.contact.heading}</h2>
+    <p class="font-body text-body-md text-muted-foreground">{t.contact.subheading}</p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-gutter-md">
+    <button
+      id="copy-email-btn"
+      type="button"
+      aria-label={t.contact.copyAria}
+      class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md border border-border bg-card text-foreground font-mono text-mono-sm transition-colors duration-120 ease-out hover:bg-muted"
+    >
+      <Icon name="material-symbols:content-copy" class="text-[16px]" aria-hidden="true" />
+      <span id="copy-email-label" data-email={t.contact.email} data-copied={t.contact.copied}>
+        {t.contact.email}
+      </span>
+    </button>
+
+    <Button href={`mailto:${t.contact.email}`}>
+      <Icon name="material-symbols:send" class="text-[18px]" aria-hidden="true" />
+      <span>{t.contact.send}</span>
+    </Button>
+  </div>
+</section>
+
+<script>
+  function initCopyEmail() {
+    const btn = document.getElementById("copy-email-btn");
+    const label = document.getElementById("copy-email-label");
+    if (!btn || !label) return;
+    if (btn.dataset.copyBound) return;
+    btn.dataset.copyBound = "true";
+    btn.addEventListener("click", () => {
+      const email = label.dataset.email ?? "";
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      label.textContent = label.dataset.copied ?? "Copied ✓";
+      setTimeout(() => {
+        label.textContent = email;
+      }, 1800);
+    });
+  }
+
+  document.addEventListener("astro:page-load", initCopyEmail);
+</script>

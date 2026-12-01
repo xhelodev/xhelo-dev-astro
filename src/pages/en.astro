@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import SiteFooter from "../components/site/SiteFooter.astro";
+import Hero from "../components/site/Hero.astro";
+import CaseStudies from "../components/site/CaseStudies.astro";
+import Experience from "../components/site/Experience.astro";
+import Services from "../components/site/Services.astro";
+import StackMatrix from "../components/site/StackMatrix.astro";
+import ContactCta from "../components/site/ContactCta.astro";
+import { en } from "../lib/i18n";
+---
+
+<Layout title={en.meta.title} description={en.meta.description} lang="en">
+  <SiteHeader t={en} lang="en" />
+  <main class="flex-1 w-full max-w-4xl mx-auto px-page-margin py-12 flex flex-col gap-section">
+    <Hero t={en} />
+    <CaseStudies t={en} />
+    <Experience t={en} />
+    <Services t={en} />
+    <StackMatrix t={en} />
+    <ContactCta t={en} />
+  </main>
+  <SiteFooter t={en} />
+</Layout>

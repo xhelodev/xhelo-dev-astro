@@ -1,0 +1,44 @@
+---
+// Dual engagement model: recruiters/teams vs founders/freelance clients.
+import { Icon } from "astro-icon/components";
+import Card from "../ui/card.astro";
+import type { Dictionary } from "../../lib/i18n";
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="servicios" aria-labelledby="servicios-heading" class="flex flex-col gap-gutter-lg border-t border-border pt-12">
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 id="servicios-heading" class="font-headline text-headline-lg">{t.services.heading}</h2>
+    <p class="font-body text-body-md text-muted-foreground">{t.services.subheading}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+    {
+      t.services.tracks.map((track, index) => (
+        <Card>
+          <header class="flex flex-col gap-gutter-xs">
+            <span class:list={["font-mono text-mono-sm", index === 0 ? "text-primary" : "text-tertiary"]}>{track.kicker}</span>
+            <h3 class="font-headline text-headline-md">{track.title}</h3>
+            <p class="font-body text-body-sm text-muted-foreground">{track.sub}</p>
+          </header>
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-muted-foreground list-disc pl-5">
+            {track.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+          <footer class="pt-gutter-sm border-t border-border flex items-center justify-between">
+            <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+              <span>{track.cta}</span>
+              <Icon name="material-symbols:arrow-forward" class="text-[18px]" aria-hidden="true" />
+            </a>
+          </footer>
+        </Card>
+      ))
+    }
+  </div>
+</section>

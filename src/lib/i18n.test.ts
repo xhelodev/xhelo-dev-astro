@@ -5,14 +5,16 @@ import { en, es, getDict, langPath } from "./i18n";
 function assertParallelShape(esValue: unknown, enValue: unknown, path: string): void {
   if (esValue === null || typeof esValue !== "object") {
     if (typeof esValue === "string" && esValue.length > 0) {
-      expect(enValue, `en['${path}'] must not be empty`).toBeTruthy();
+      const enLeaf = enValue as string | null | undefined;
+      expect(enLeaf, `en['${path}'] must not be empty`).toBeTruthy();
     }
     return;
   }
   if (Array.isArray(esValue)) {
+    const enArray = enValue as unknown[];
     expect(Array.isArray(enValue), `en['${path}'] must be an array`).toBe(true);
-    expect(enValue.length, `en['${path}'] length must match`).toBe(esValue.length);
-    esValue.forEach((item, i) => assertParallelShape(item, (enValue as unknown[])[i], `${path}[${i}]`));
+    expect(enArray.length, `en['${path}'] length must match`).toBe(esValue.length);
+    esValue.forEach((item, i) => assertParallelShape(item, enArray[i], `${path}[${i}]`));
     return;
   }
   const esRecord = esValue as Record<string, unknown>;

@@ -1,0 +1,16 @@
+---
+import type { Dictionary } from "../../lib/i18n";
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="border-t border-border py-8">
+  <div class="max-w-4xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+    <p class="font-body text-body-sm text-muted-foreground">{t.footer.tagline}</p>
+    <span class="font-mono text-mono-sm text-outline">{t.footer.brand}</span>
+  </div>
+</footer>
