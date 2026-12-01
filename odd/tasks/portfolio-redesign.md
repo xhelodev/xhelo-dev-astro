@@ -57,3 +57,4 @@ radio toggle, add a lightweight `/en` route.
 - L15: "cambia marcelo@xhelo.dev por hi@xhelo.dev y revisa en cloudflare que este hecha la redireccion" — contact email becomes hi@xhelo.dev (both routes); Cloudflare email-routing redirect to be verified.
 - L16: "agregue algunos tambien en techstack, no los agregastes" — "Skills" WAS an intended item, not an artifact: AI & LLMs = [Skills, MCP].
 - L17: "y quita core" — the Core category (Node.js) is removed from the stack matrix.
+- L18: "comence en mayo en banexcoin" — Banexcoin period becomes "may 2025 — Presente" / "May 2025 — Present".

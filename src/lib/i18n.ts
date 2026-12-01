@@ -44,7 +44,7 @@ export const es = {
     subheading: "Trayectoria en equipos de producto y consultoría técnica de alto impacto.",
     roles: [
       {
-        period: "2025 — Presente",
+        period: "may 2025 — Presente",
         title: "Desarrollador Full Stack",
         meta: "Banexcoin · Jornada completa · Lima, Perú",
         tags: ["GCP", "Docker", "NestJS", "Next.js", "Blockchain", "PostgreSQL", "Redis"],
@@ -192,7 +192,7 @@ export const en: Dictionary = {
     subheading: "Track record across product teams and high-impact technical consulting.",
     roles: [
       {
-        period: "2025 — Present",
+        period: "May 2025 — Present",
         title: "Full Stack Developer",
         meta: "Banexcoin · Full-time · Lima, Peru",
         tags: ["GCP", "Docker", "NestJS", "Next.js", "Blockchain", "PostgreSQL", "Redis"],
