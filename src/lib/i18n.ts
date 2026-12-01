@@ -41,7 +41,6 @@ export const es = {
   experience: {
     heading: "Experiencia",
     subheading: "Trayectoria en equipos de producto y consultoría técnica de alto impacto.",
-    cvLink: "CV completo (ES / EN)",
     roles: [
       {
         period: "2025 — Presente",
@@ -177,7 +176,6 @@ export const en: Dictionary = {
   experience: {
     heading: "Experience",
     subheading: "Track record across product teams and high-impact technical consulting.",
-    cvLink: "Full CV (ES / EN)",
     roles: [
       {
         period: "2025 — Present",

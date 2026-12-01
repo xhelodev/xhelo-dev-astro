@@ -1,7 +1,6 @@
 ---
 // Experience timeline built from the user's real employment history.
 import Badge from "../ui/badge.astro";
-import { Icon } from "astro-icon/components";
 import type { Dictionary } from "../../lib/i18n";
 
 interface Props {
@@ -12,15 +11,9 @@ const { t } = Astro.props;
 ---
 
 <section id="experiencia" aria-labelledby="experiencia-heading" class="flex flex-col gap-gutter-lg border-t border-border pt-12">
-  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-    <div class="flex flex-col gap-gutter-xs">
-      <h2 id="experiencia-heading" class="font-headline text-headline-lg">{t.experience.heading}</h2>
-      <p class="font-body text-body-md text-muted-foreground">{t.experience.subheading}</p>
-    </div>
-    <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
-      <Icon name="material-symbols:description" class="text-[18px]" aria-hidden="true" />
-      <span>{t.experience.cvLink}</span>
-    </a>
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 id="experiencia-heading" class="font-headline text-headline-lg">{t.experience.heading}</h2>
+    <p class="font-body text-body-md text-muted-foreground">{t.experience.subheading}</p>
   </div>
 
   <div class="flex flex-col gap-gutter-lg">
