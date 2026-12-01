@@ -64,3 +64,4 @@ radio toggle, add a lightweight `/en` route.
 - L22: "con la fuente vieja" — header radio label goes back to its old DM Mono (font-mono text-mono-sm); the player bar keeps the Silkscreen brand. The two 16-BIT RADIO texts are visually distinct again.
 - L23: "quita este <div class='flex items-center gap-2.5 min-w-0'>…</div>" — the player bar's left group is removed entirely (eq bars, 16-BIT RADIO brand, track share button, time display) with its script hooks; progress bar, transport, status, search and chips stay. Share/time features recoverable from git history.
 - L24: "quita el boton de Descargar CV (PDF)" — hero keeps only "Agendar llamada".
+- L25: "usa siempre la fuente del botón, ya no más esa media robótica" — all player text (status, BUSCAR, GEN, .MID, chips) uses DM Mono (font-mono text-mono-sm) like the header button; Silkscreen import, .font-pixel-label class and font dep usage removed; guard test forbids the pixel face in the player.

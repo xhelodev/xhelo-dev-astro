@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcelo Aguirre — Fullstack &amp; AI Engineer | xhelo.dev</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#34D399',
+        'light-primary': '#5944CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#725FE7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5E588E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAC2FF',
+        'light-on-secondary-container': '#544D83',
+        'light-tertiary': '#855000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A76500',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF8FF',
+        'light-on-background': '#1C1B23',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DDD8E4',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FE',
+        'light-surface-container': '#F1ECF8',
+        'light-surface-container-high': '#EBE6F2',
+        'light-surface-container-highest': '#E5E0EC',
+        'light-on-surface': '#1C1B23',
+        'light-surface-variant': '#E5E0F3',
+        'light-on-surface-variant': '#474554',
+        'light-outline': '#787585',
+        'light-outline-variant': '#C9C4D6',
+        'light-inverse-surface': '#312F38',
+        'light-inverse-on-surface': '#F4EFFB',
+        'light-inverse-primary': '#C7BFFF',
+        'dark-primary': '#C7BFFF',
+        'dark-on-primary': '#2B009E',
+        'dark-primary-container': '#8F7FFF',
+        'dark-on-primary-container': '#120052',
+        'dark-secondary': '#C7BFFD',
+        'dark-on-secondary': '#30295C',
+        'dark-secondary-container': '#494277',
+        'dark-on-secondary-container': '#B9B1EE',
+        'dark-tertiary': '#FFB869',
+        'dark-on-tertiary': '#482900',
+        'dark-tertiary-container': '#CB801B',
+        'dark-on-tertiary-container': '#221100',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121A',
+        'dark-on-background': '#E5E0EC',
+        'dark-surface': '#14121A',
+        'dark-surface-dim': '#14121A',
+        'dark-surface-bright': '#3A3841',
+        'dark-surface-container-lowest': '#0E0D15',
+        'dark-surface-container-low': '#1C1B23',
+        'dark-surface-container': '#201F27',
+        'dark-surface-container-high': '#2A2932',
+        'dark-surface-container-highest': '#35343D',
+        'dark-on-surface': '#E5E0EC',
+        'dark-surface-variant': '#474554',
+        'dark-on-surface-variant': '#C9C4D6',
+        'dark-outline': '#928EA0',
+        'dark-outline-variant': '#474554',
+        'dark-inverse-surface': '#E5E0EC',
+        'dark-inverse-on-surface': '#312F38',
+        'dark-inverse-primary': '#5B47CF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary dark:selection:bg-dark-primary dark:selection:text-dark-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Utility & Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-4xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Signature 16-Bit Radio Utility -->
+        <button id="radio-toggle" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" aria-label="Alternar 16-Bit Radio">
+          <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">graphic_eq</span>
+          <span class="font-mono text-mono-sm whitespace-nowrap" data-design-text-token="mono-sm">16-BIT RADIO</span>
+          <span id="radio-state" class="font-mono text-mono-sm text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="mono-sm">— OFF</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#proyectos" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Proyectos</a>
+          <a href="#experiencia" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Experiencia</a>
+          <a href="#servicios" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Servicios</a>
+          <a href="#stack" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Stack</a>
+        </nav>
+
+        <!-- Language & Theme Controls -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-0.5">
+            <button type="button" id="lang-es" class="px-2 py-0.5 rounded-sm font-mono text-mono-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">ES</button>
+            <button type="button" id="lang-en" class="px-2 py-0.5 rounded-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="mono-sm">EN</button>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cambiar tema claro u oscuro" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-page-margin py-12 flex flex-col gap-section">
+
+      <!-- 1. Hero Section: Dual-Audience Positioning & CTAs -->
+      <section aria-labelledby="hero-name" class="flex flex-col gap-gutter-lg pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Disponible · Roles Senior &amp; Proyectos Freelance</span>
+          </span>
+
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">UTC-3 · Remoto Global</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMoksj7oI7-ZghFtqhdZ-iSgw3Yxt12hsi13yHUcvapB3x2abccCE9c_SRihGkhA7yLaTHcsNOwKniai_sdqWbRzcGz_n7zW3r4wK8EOA9-JDOzCJadK09WpLJmsjXRdB87cZ-BCl3SgdH-4Xpr7E8kE9_8uS-GNZuZAQq-x5AVGx2FgVFXWF3ygxz2kCBtw4VT7QQxst0L4JlsD-MaHM2YpAj-A6mdlXmoV0O-2vYit8IMOgMt1jz" alt="Retrato de Marcelo Aguirre" class="w-20 h-20 rounded-md object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <!-- COMPONENT: typography-display -->
+            <h1 id="hero-name" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Marcelo Aguirre</h1>
+            <p class="font-headline text-headline-sm text-light-primary dark:text-dark-primary" data-design-text-token="headline-sm">
+              Fullstack &amp; AI Engineer · TypeScript Specialist · Sistemas LLM &amp; Web3
+            </p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+          Diseño y llevo a producción arquitecturas de extremo a extremo en TypeScript, agentes autónomos con RAG/MCP e infraestructura Web3. Más de 6 años ayudando a equipos de ingeniería a escalar productos críticos y a founders a lanzar MVPs robustos.
+        </p>
+
+        <!-- Dual-Track CTAs + Social Links -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-1">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#contacto" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-lg">Agendar llamada</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#experiencia" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Descargar CV (PDF)</span>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="https://github.com" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">GitHub</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">LinkedIn</span>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">alternate_email</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">X / Telegram</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Featured Case Studies (Proof for Both Recruiters & Freelance Clients) -->
+      <section id="proyectos" aria-labelledby="proyectos-heading" class="flex flex-col gap-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant pt-12">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="proyectos-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Casos de estudio destacados</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Sistemas en producción con métricas de arquitectura y retorno de negocio.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">3 proyectos seleccionados</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Case Study 1 (Full-width featured) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-2 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">AI SYSTEMS · CLIENTE FINTECH</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Orquestador Multi-Agente &amp; Pipeline RAG en Producción</h3>
+              </div>
+              <div class="flex items-center gap-gutter-sm tabular-nums">
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-sm">-62% latencia · 14.2k req/día</span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface dark:text-dark-on-surface font-medium">El reto:</strong> Unificar 80k+ documentos regulatorios con respuestas auditables y cero alucinaciones críticas para equipos de soporte y compliance.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface dark:text-dark-on-surface font-medium">La solución:</strong> Grafo de agentes en LangGraph + MCP, búsqueda híbrida en Qdrant/pgvector y suite de evals continuos en CI/CD.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">TypeScript</span>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">LangGraph</span>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Qdrant</span>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">NestJS</span>
+              </div>
+              <a href="#contacto" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Solicitar arquitectura similar</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Case Study 2 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">WEB3 &amp; DEFI</span>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="mono-sm">99.94% uptime</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Motor de Ejecución On-Chain &amp; Bot MEV-Aware</h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Indexador de eventos EVM en tiempo real con viem, simulación de rutas de liquidez y ejecución automatizada por debajo de 180ms.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Solidity</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">viem</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Redis</span>
+            </div>
+          </a>
+
+          <!-- Case Study 3 -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">FULLSTACK SAAS</span>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="mono-sm">3.4x throughput</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Plataforma Voice AI &amp; Dashboard Operativo</h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Streaming bidireccional por WebSockets para asistentes de voz con panel en Next.js, colas de eventos y observabilidad en Docker.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Next.js</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">FastAPI</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">PostgreSQL</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Experience Timeline (Built Specifically for Technical Recruiters) -->
+      <section id="experiencia" aria-labelledby="experiencia-heading" class="flex flex-col gap-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant pt-12">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="experiencia-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Experiencia</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Trayectoria en equipos de producto y consultoría técnica de alto impacto.</p>
+          </div>
+          <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">CV completo (ES / EN)</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Role 1 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="mono-sm">2023 — Presente</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Senior Fullstack &amp; AI Eng.</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Consultor Independiente &amp; Tech Lead</span>
+            </div>
+            <ul class="md:col-span-7 flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+              <li>Diseñé pipelines RAG y sistemas multi-agente en LangGraph/MCP reduciendo tiempos de respuesta operativa en un 62%.</li>
+              <li>Lideré el desarrollo de APIs en NestJS y FastAPI con PostgreSQL/pgvector y despliegues automatizados en Docker y Linux.</li>
+            </ul>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2021 — 2023</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">TypeScript &amp; Web3 Engineer</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Protocolos DeFi · Remoto</span>
+            </div>
+            <ul class="md:col-span-7 flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+              <li>Construí dApps en React/Next.js integradas con ethers.js/viem y contratos inteligentes en Solidity auditados.</li>
+              <li>Implementé microservicios de indexación on-chain con colas Redis y WebSockets soportando picos de alta concurrencia.</li>
+            </ul>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="md:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2019 — 2021</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Backend &amp; Fullstack Dev</h3>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Plataformas B2B SaaS</span>
+            </div>
+            <ul class="md:col-span-7 flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+              <li>Migré monolitos heredados en Laravel/Node.js hacia APIs tipadas en TypeScript con cobertura de tests automatizados.</li>
+              <li>Administré servidores Linux, pipelines CI/CD y bases de datos relacionales (PostgreSQL y MariaDB) con alta disponibilidad.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Dual Engagement Model (Recruiters vs Freelance Clients) -->
+      <section id="servicios" aria-labelledby="servicios-heading" class="flex flex-col gap-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant pt-12">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="servicios-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Cómo podemos trabajar juntos</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dos modalidades claras según lo que necesite tu equipo o proyecto.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Track A: Recruiters / Engineering Teams -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">PARA RECLUTADORES &amp; TEAMS</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Roles Full-time / Contract</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Senior Fullstack · AI Systems Engineer · Remoto</p>
+            </header>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+              <li>Integración rápida en equipos de producto con cultura async y code reviews exigentes.</li>
+              <li>Ownership completo desde el diseño de esquema hasta observabilidad en producción.</li>
+              <li>Inglés técnico fluido y disponibilidad horaria compatible con US/EU/LATAM.</li>
+            </ul>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Coordinar entrevista técnica</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Track B: Freelance Clients -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <header class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-sm">PARA FOUNDERS &amp; CLIENTES</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Proyectos Freelance &amp; MVPs</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Alcance cerrado por hitos · 2 a 6 semanas</p>
+            </header>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant list-disc pl-5">
+              <li>Agentes autónomos, pipelines RAG y herramientas internas con LLMs listos para uso real.</li>
+              <li>Bots de trading, integraciones DeFi/wallets y smart contracts en ecosistemas EVM.</li>
+              <li>Entregables semanales desplegados, código limpio documentado y traspaso sin lock-in.</li>
+            </ul>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <a href="#contacto" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+                <span data-design-text-token="label-lg">Cotizar proyecto o consultoría</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Tech Stack Matrix (Preserving xhelo.dev's signature categorized clarity) -->
+      <section id="stack" aria-labelledby="stack-heading" class="flex flex-col gap-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant pt-12">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="stack-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Tech Stack</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Herramientas principales en producción.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-gutter-sm">
+            <span class="sm:col-span-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">AI &amp; LLMS</span>
+            <div class="sm:col-span-9 flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">LangGraph</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">RAG</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">MCP</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">AI Agents</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Evals</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Voice AI</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-gutter-sm">
+            <span class="sm:col-span-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">CORE &amp; BACKEND</span>
+            <div class="sm:col-span-9 flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">TypeScript</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Node.js</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">NestJS</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">FastAPI</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">GraphQL</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">WebSockets</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-gutter-sm">
+            <span class="sm:col-span-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">FRONTEND &amp; WEB3</span>
+            <div class="sm:col-span-9 flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">React</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Next.js</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Tailwind CSS</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Solidity</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">viem</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">DeFi Protocols</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-gutter-sm">
+            <span class="sm:col-span-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">INFRA &amp; DATA</span>
+            <div class="sm:col-span-9 flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Docker</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Linux</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">CI/CD</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">PostgreSQL</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Redis</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">pgvector</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Qdrant</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Frictionless Conversion Footer -->
+      <section id="contacto" aria-labelledby="contacto-heading" class="p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="contacto-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">¿Conversamos sobre un rol o proyecto?</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Respondo en menos de 24 h por correo o agendando una llamada de 15 min.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span id="copy-email-label" data-design-text-token="mono-sm">marcelo@xhelo.dev</span>
+          </button>
+
+          <a href="mailto:marcelo@xhelo.dev" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Enviar mensaje</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant py-8">
+      <div class="max-w-4xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Built with passion for code, cryptography, and decentralized systems.
+        </p>
+        <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline" data-design-text-token="mono-sm">xhelo.dev · 2026</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const radioBtn = document.getElementById('radio-toggle');
+      const radioState = document.getElementById('radio-state');
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      if (radioBtn && radioState) {
+        let playing = false;
+        radioBtn.addEventListener('click', function () {
+          playing = !playing;
+          radioState.textContent = playing ? '— LIVE' : '— OFF';
+        });
+      }
+
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('marcelo@xhelo.dev').catch(function () {});
+          }
+          copyLabel.textContent = 'Copiado ✓';
+          setTimeout(function () {
+            copyLabel.textContent = 'marcelo@xhelo.dev';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
