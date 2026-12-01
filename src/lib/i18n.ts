@@ -103,19 +103,35 @@ export const es = {
     categories: [
       {
         label: "AI & LLMS",
-        items: ["LangGraph", "RAG", "MCP", "AI Agents", "Evals", "Voice AI"],
+        items: ["LangGraph", "RAG", "MCP"],
       },
       {
-        label: "CORE & BACKEND",
-        items: ["TypeScript", "Node.js", "NestJS", "FastAPI", "GraphQL", "WebSockets"],
+        label: "CORE",
+        items: ["TypeScript", "JavaScript", "Node.js"],
       },
       {
-        label: "FRONTEND & WEB3",
-        items: ["React", "Next.js", "Tailwind CSS", "Solidity", "viem", "DeFi Protocols"],
+        label: "BACKEND",
+        items: ["NestJS", "FastAPI", "Laravel", "REST APIs", "GraphQL", "WebSockets"],
       },
       {
-        label: "INFRA & DATA",
-        items: ["Docker", "Linux", "CI/CD", "PostgreSQL", "Redis", "pgvector", "Qdrant"],
+        label: "FRONTEND",
+        items: ["React", "Next.js", "Tailwind CSS"],
+      },
+      {
+        label: "WEB3",
+        items: ["Solidity", "ethers.js", "viem", "Smart Contracts", "DeFi Protocols"],
+      },
+      {
+        label: "INFRA",
+        items: ["Docker", "Linux", "Bash", "CI/CD", "Server Management"],
+      },
+      {
+        label: "DATABASES",
+        items: ["PostgreSQL", "MariaDB", "SQLite", "Redis", "pgvector", "Qdrant"],
+      },
+      {
+        label: "EMERGING",
+        items: ["AI Agents", "Evals", "Voice AI", "Blockchain Bots", "Trading Systems"],
       },
     ],
   },
@@ -239,19 +255,35 @@ export const en: Dictionary = {
     categories: [
       {
         label: "AI & LLMS",
-        items: ["LangGraph", "RAG", "MCP", "AI Agents", "Evals", "Voice AI"],
+        items: ["LangGraph", "RAG", "MCP"],
       },
       {
-        label: "CORE & BACKEND",
-        items: ["TypeScript", "Node.js", "NestJS", "FastAPI", "GraphQL", "WebSockets"],
+        label: "CORE",
+        items: ["TypeScript", "JavaScript", "Node.js"],
       },
       {
-        label: "FRONTEND & WEB3",
-        items: ["React", "Next.js", "Tailwind CSS", "Solidity", "viem", "DeFi Protocols"],
+        label: "BACKEND",
+        items: ["NestJS", "FastAPI", "Laravel", "REST APIs", "GraphQL", "WebSockets"],
       },
       {
-        label: "INFRA & DATA",
-        items: ["Docker", "Linux", "CI/CD", "PostgreSQL", "Redis", "pgvector", "Qdrant"],
+        label: "FRONTEND",
+        items: ["React", "Next.js", "Tailwind CSS"],
+      },
+      {
+        label: "WEB3",
+        items: ["Solidity", "ethers.js", "viem", "Smart Contracts", "DeFi Protocols"],
+      },
+      {
+        label: "INFRA",
+        items: ["Docker", "Linux", "Bash", "CI/CD", "Server Management"],
+      },
+      {
+        label: "DATABASES",
+        items: ["PostgreSQL", "MariaDB", "SQLite", "Redis", "pgvector", "Qdrant"],
+      },
+      {
+        label: "EMERGING",
+        items: ["AI Agents", "Evals", "Voice AI", "Blockchain Bots", "Trading Systems"],
       },
     ],
   },

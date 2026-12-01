@@ -51,3 +51,4 @@ radio toggle, add a lightweight `/en` route.
 - L9: "quita CV completo (ES / EN)" — the experience header link (t.experience.cvLink) is removed on both routes; hero CTA "Descargar CV (PDF)" untouched.
 - L10: "ajusta freelance para terminar antes del siguiente" — Freelance period becomes "nov 2022 — oct 2024" / "Nov 2022 — Oct 2024" so it ends the month before Maxillaris starts (nov 2024); displayed timeline is non-overlapping.
 - L11: "x y telegram son cosas diferentes" — the combined "X / Telegram" social link splits into separate X (https://x.com/xhelodev) and Telegram (https://t.me/xhelodev) links with brand icons; four socials total (GitHub, LinkedIn, X, Telegram).
+- L12: "recupera el tech stack q tenia antes con el diseño nuevo pero como estaba antes" — stack matrix restores the OLD site's full 8-category content (AI & LLMs, Core, Backend, Frontend, Web3, Infra, Databases, Emerging with every item) rendered with the new design's badge/grid styling.
