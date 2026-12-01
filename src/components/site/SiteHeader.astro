@@ -133,6 +133,7 @@ const langs: Array<{ id: Lang; label: string }> = [
     const state = document.getElementById("radio-state");
     const panel = document.getElementById("lofi-panel");
     if (!btn || !state || !panel) return;
+    radioStateEl = state;
     if (btn.dataset.radioBound) return;
     btn.dataset.radioBound = "true";
     btn.addEventListener("click", () => {
@@ -143,14 +144,19 @@ const langs: Array<{ id: Lang; label: string }> = [
       }
       document.dispatchEvent(new CustomEvent("lofi:toggle"));
     });
-    document.addEventListener("lofi:state", (event) => {
-      const detail = (event as CustomEvent<{ playing?: boolean }>).detail;
-      const playing = Boolean(detail?.playing);
-      state.textContent = playing
-        ? (state.dataset.live ?? "— LIVE")
-        : (state.dataset.off ?? "— OFF");
-    });
   }
+
+  // Registered once at module scope; targets only the current page's label so
+  // ClientRouter swaps never accumulate stale listeners.
+  let radioStateEl: HTMLElement | null = null;
+  document.addEventListener("lofi:state", (event) => {
+    const detail = (event as CustomEvent<{ playing?: boolean }>).detail;
+    const playing = Boolean(detail?.playing);
+    if (!radioStateEl) return;
+    radioStateEl.textContent = playing
+      ? (radioStateEl.dataset.live ?? "— LIVE")
+      : (radioStateEl.dataset.off ?? "— OFF");
+  });
 
   document.addEventListener("astro:page-load", () => {
     initTheme();

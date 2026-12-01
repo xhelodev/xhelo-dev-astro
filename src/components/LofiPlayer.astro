@@ -240,6 +240,10 @@
     return el as T;
   }
 
+  // Init runs once per real page load and re-runs after ClientRouter swaps
+  // (see bootPlayer below); the flat body stays at module indentation on
+  // purpose — the wrap is structural, not a rewrite.
+  function initPlayer(): void {
   const els = {
     player: requireEl<HTMLElement>("lofi-player"),
     brand: requireEl<HTMLElement>("lofi-brand"),
@@ -427,6 +431,8 @@
       }
       renderTime();
     }
+    // Header "16-BIT RADIO — OFF / — LIVE" label follows the real state.
+    document.dispatchEvent(new CustomEvent("lofi:state", { detail: { playing } }));
   }
 
   function setVolume(nextVolume: number): void {
@@ -704,10 +710,17 @@
     attributeFilter: ["lang"],
   });
 
-  // ClientRouter (View Transitions): stop cleanly on navigation.
-  document.addEventListener("astro:before-swap", () => {
-    engine?.stop();
-  });
+  // Header radio contract: no track yet → open the style prompt within the
+  // user gesture; otherwise reuse the exact play/pause path (audio unlock
+  // stays inside the gesture's task).
+  const onLofiToggle = (): void => {
+    if (!track) {
+      setPromptOpen(true, true);
+      return;
+    }
+    els.play.click();
+  };
+  document.addEventListener("lofi:toggle", onLofiToggle);
 
   applyI18n();
   renderTrackInfo();
@@ -756,4 +769,30 @@
   }
 
   void restoreSharedTrack();
+
+  cleanupPlayer = () => {
+    engine?.stop();
+    langObserver.disconnect();
+    document.removeEventListener("lofi:toggle", onLofiToggle);
+  };
+  }
+
+  // ClientRouter (View Transitions): stop cleanly on navigation and re-init
+  // for the swapped DOM. Scripts execute once per full load; page-load covers
+  // every subsequent swap.
+  let cleanupPlayer: (() => void) | null = null;
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanupPlayer?.();
+    cleanupPlayer = null;
+  });
+
+  function bootPlayer(): void {
+    if (!document.getElementById("lofi-player")) return;
+    if (cleanupPlayer) return;
+    initPlayer();
+  }
+
+  document.addEventListener("astro:page-load", bootPlayer);
+  bootPlayer();
 </script>
