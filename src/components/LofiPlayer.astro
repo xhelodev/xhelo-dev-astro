@@ -14,7 +14,7 @@
     <!-- Primary single row -->
     <div class="flex items-center justify-between gap-2 min-h-8">
       <div class="flex items-center gap-1 shrink-0">
-        <span id="lofi-status" role="status" aria-live="polite" class="font-pixel-label text-[10px] text-[var(--fg-faint)] shrink-0 hidden mr-1"></span>
+        <span id="lofi-status" role="status" aria-live="polite" class="font-mono text-mono-sm text-[var(--fg-faint)] shrink-0 hidden mr-1"></span>
 
         <!-- Transport controls: shown only once a track is loaded -->
         <div id="lofi-transport" class="hidden flex items-center gap-1 shrink-0">
@@ -50,7 +50,7 @@
             </span>
           </div>
 
-          <button id="lofi-export" type="button" title="Exporta la composición (notas, swing, velocidades), no el audio sintetizado" disabled class="pixel-btn font-pixel-label text-xs px-1.5 text-[var(--fg-muted)] hover:text-[var(--fg)] min-h-7 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Descargar .mid">.MID</button>
+          <button id="lofi-export" type="button" title="Exporta la composición (notas, swing, velocidades), no el audio sintetizado" disabled class="pixel-btn font-mono text-mono-sm px-1.5 text-[var(--fg-muted)] hover:text-[var(--fg)] min-h-7 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Descargar .mid">.MID</button>
         </div>
 
         <!-- Search toggle button: reveals the prompt input + quick chips -->
@@ -61,7 +61,7 @@
           aria-controls="lofi-prompt-drawer"
           aria-label="Buscar estilo musical"
           title="Buscar estilo musical"
-          class="pixel-btn font-pixel-label text-xs px-2 py-1 text-[var(--accent)] hover:text-[var(--accent-hover)] inline-flex items-center gap-1.5 min-h-7 shrink-0"
+          class="pixel-btn font-mono text-mono-sm px-2 py-1 text-[var(--accent)] hover:text-[var(--accent-hover)] inline-flex items-center gap-1.5 min-h-7 shrink-0"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -87,15 +87,15 @@
         <button
           id="lofi-generate"
           type="submit"
-          class="pixel-btn font-pixel-label text-xs px-2.5 py-1 text-[var(--accent)] hover:text-[var(--accent-hover)] shrink-0 disabled:opacity-50"
+          class="pixel-btn font-mono text-mono-sm px-2.5 py-1 text-[var(--accent)] hover:text-[var(--accent-hover)] shrink-0 disabled:opacity-50"
         >GEN</button>
       </form>
 
       <div id="lofi-chips" role="group" aria-label="Estilos rápidos" class="flex items-center gap-1.5 flex-wrap">
-        <button type="button" data-prompt="snes rpg" class="lofi-chip font-pixel-label text-[10px] px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">snes rpg</button>
-        <button type="button" data-prompt="genesis fm" class="lofi-chip font-pixel-label text-[10px] px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">genesis fm</button>
-        <button type="button" data-prompt="bossa lluviosa" class="lofi-chip font-pixel-label text-[10px] px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">bossa</button>
-        <button type="button" data-prompt="synthwave" class="lofi-chip font-pixel-label text-[10px] px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">synthwave</button>
+        <button type="button" data-prompt="snes rpg" class="lofi-chip font-mono text-mono-sm px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">snes rpg</button>
+        <button type="button" data-prompt="genesis fm" class="lofi-chip font-mono text-mono-sm px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">genesis fm</button>
+        <button type="button" data-prompt="bossa lluviosa" class="lofi-chip font-mono text-mono-sm px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">bossa</button>
+        <button type="button" data-prompt="synthwave" class="lofi-chip font-mono text-mono-sm px-2 py-0.5 border border-[var(--border)] bg-[var(--bg)] text-[var(--fg-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors disabled:opacity-40">synthwave</button>
       </div>
     </div>
   </div>

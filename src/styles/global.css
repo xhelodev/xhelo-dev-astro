@@ -243,11 +243,6 @@
 }
 
 /* ─── 16-bit radio (LofiPlayer legacy classes) ─── */
-.font-pixel-label {
-  font-family: "Silkscreen", "DM Mono", ui-monospace, monospace;
-  letter-spacing: 0.02em;
-}
-
 .pixel-btn {
   border: 2px solid var(--border-strong);
   background: transparent;

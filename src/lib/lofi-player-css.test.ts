@@ -36,6 +36,10 @@ describe("LofiPlayer legacy CSS contract", () => {
   it("player keeps its legacy hooks", () => {
     expect(player).toContain("id=\"lofi-player\"");
     expect(globalCss).toContain(".pixel-btn");
-    expect(globalCss).toContain(".font-pixel-label");
+  });
+
+  it("player text uses the mono font, not the pixel face", () => {
+    expect(player).not.toContain("font-pixel-label");
+    expect(player).toContain("font-mono");
   });
 });
