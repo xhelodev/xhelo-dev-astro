@@ -1,0 +1,33 @@
+---
+// shadcn-style Badge — tag chips, metric callouts, status pills.
+import { cn } from "../../lib/utils";
+
+export type BadgeVariant = "tag" | "metric" | "category" | "status";
+
+interface Props {
+  variant?: BadgeVariant;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { variant = "tag", class: className, ...rest } = Astro.props;
+
+const base = "inline-flex items-center";
+
+const variants: Record<BadgeVariant, string> = {
+  // Compact stack tag (case study footer)
+  tag: "gap-gutter-xs px-gutter-sm py-0.5 rounded-sm border border-border bg-secondary font-mono text-mono-sm text-muted-foreground",
+  // Warm outcome metric
+  metric: "gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-muted font-mono text-mono-sm text-tertiary tabular-nums",
+  // Tech stack matrix chip
+  category:
+    "px-gutter-sm py-1 rounded-sm border border-border bg-muted font-mono text-mono-sm text-foreground",
+  // Availability pill (pair with a status dot in the slot)
+  status:
+    "gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border border-border bg-secondary font-label text-label-md text-foreground",
+};
+---
+
+<span {...rest} class={cn(base, variants[variant], className)}>
+  <slot />
+</span>
