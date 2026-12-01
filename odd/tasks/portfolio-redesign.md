@@ -50,3 +50,4 @@ radio toggle, add a lightweight `/en` route.
 - L8: "quitemos Casos de estudio destacados" (user pasted the full section text) — the entire #proyectos section is dropped: CaseStudies component deleted, page usage removed, nav link removed, projects i18n keys removed (es+en).
 - L9: "quita CV completo (ES / EN)" — the experience header link (t.experience.cvLink) is removed on both routes; hero CTA "Descargar CV (PDF)" untouched.
 - L10: "ajusta freelance para terminar antes del siguiente" — Freelance period becomes "nov 2022 — oct 2024" / "Nov 2022 — Oct 2024" so it ends the month before Maxillaris starts (nov 2024); displayed timeline is non-overlapping.
+- L11: "x y telegram son cosas diferentes" — the combined "X / Telegram" social link splits into separate X (https://x.com/xhelodev) and Telegram (https://t.me/xhelodev) links with brand icons; four socials total (GitHub, LinkedIn, X, Telegram).

@@ -35,7 +35,8 @@ export const es = {
     socials: {
       github: "GitHub",
       linkedin: "LinkedIn",
-      xTelegram: "X / Telegram",
+      x: "X",
+      telegram: "Telegram",
     },
   },
   experience: {
@@ -170,7 +171,8 @@ export const en: Dictionary = {
     socials: {
       github: "GitHub",
       linkedin: "LinkedIn",
-      xTelegram: "X / Telegram",
+      x: "X",
+      telegram: "Telegram",
     },
   },
   experience: {
