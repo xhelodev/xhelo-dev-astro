@@ -1,5 +1,6 @@
 ---
-// Experience timeline for technical recruiters.
+// Experience timeline built from the user's real employment history.
+import Badge from "../ui/badge.astro";
 import { Icon } from "astro-icon/components";
 import type { Dictionary } from "../../lib/i18n";
 
@@ -31,13 +32,13 @@ const { t } = Astro.props;
               {role.period}
             </span>
             <h3 class="font-headline text-headline-sm">{role.title}</h3>
-            <span class="font-body text-body-sm text-muted-foreground">{role.org}</span>
+            <span class="font-body text-body-sm text-muted-foreground">{role.meta}</span>
           </div>
-          <ul class="md:col-span-7 flex flex-col gap-gutter-sm font-body text-body-md text-muted-foreground list-disc pl-5">
-            {role.bullets.map((bullet) => (
-              <li>{bullet}</li>
+          <div class="md:col-span-7 flex flex-wrap items-start content-start gap-gutter-xs">
+            {role.tags.map((tag) => (
+              <Badge variant="tag">{tag}</Badge>
             ))}
-          </ul>
+          </div>
         </article>
       ))
     }
