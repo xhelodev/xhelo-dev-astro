@@ -20,7 +20,7 @@ const { t } = Astro.props;
     {
       t.stack.categories.map((category) => (
         <div class="grid grid-cols-1 sm:grid-cols-12 items-baseline gap-gutter-sm">
-          <span class="sm:col-span-3 font-mono text-mono-sm text-muted-foreground">{category.label}</span>
+          <span class="sm:col-span-3 font-mono text-mono-sm uppercase text-muted-foreground">{category.label}</span>
           <div class="sm:col-span-9 flex flex-wrap gap-gutter-xs">
             {category.items.map((item) => (
               <Badge variant="category">{item}</Badge>

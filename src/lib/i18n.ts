@@ -102,36 +102,36 @@ export const es = {
     subheading: "Herramientas principales en producción.",
     categories: [
       {
-        label: "AI & LLMS",
-        items: ["LangGraph", "RAG", "MCP"],
+        label: "AI & LLMs",
+        items: ["MCP"],
       },
       {
-        label: "CORE",
-        items: ["TypeScript", "JavaScript", "Node.js"],
+        label: "Core",
+        items: ["Node.js"],
       },
       {
-        label: "BACKEND",
-        items: ["NestJS", "FastAPI", "Laravel", "REST APIs", "GraphQL", "WebSockets"],
+        label: "Backend",
+        items: ["NestJS", "Laravel", "GraphQL", "WebSockets"],
       },
       {
-        label: "FRONTEND",
+        label: "Frontend",
         items: ["React", "Next.js", "Tailwind CSS"],
       },
       {
-        label: "WEB3",
-        items: ["Solidity", "ethers.js", "viem", "Smart Contracts", "DeFi Protocols"],
+        label: "Web3",
+        items: ["Solidity", "ethers.js", "Smart Contracts"],
       },
       {
-        label: "INFRA",
-        items: ["Docker", "Linux", "Bash", "CI/CD", "Server Management"],
+        label: "Infra",
+        items: ["Docker", "Linux", "CI/CD", "Server Management"],
       },
       {
-        label: "DATABASES",
-        items: ["PostgreSQL", "MariaDB", "SQLite", "Redis", "pgvector", "Qdrant"],
+        label: "Databases",
+        items: ["PostgreSQL", "MariaDB", "SQLite", "Redis"],
       },
       {
-        label: "EMERGING",
-        items: ["AI Agents", "Evals", "Voice AI", "Blockchain Bots", "Trading Systems"],
+        label: "Emerging",
+        items: ["AI Agents", "Blockchain Bots", "Trading Systems"],
       },
     ],
   },
@@ -254,36 +254,36 @@ export const en: Dictionary = {
     subheading: "Core tools in production.",
     categories: [
       {
-        label: "AI & LLMS",
-        items: ["LangGraph", "RAG", "MCP"],
+        label: "AI & LLMs",
+        items: ["MCP"],
       },
       {
-        label: "CORE",
-        items: ["TypeScript", "JavaScript", "Node.js"],
+        label: "Core",
+        items: ["Node.js"],
       },
       {
-        label: "BACKEND",
-        items: ["NestJS", "FastAPI", "Laravel", "REST APIs", "GraphQL", "WebSockets"],
+        label: "Backend",
+        items: ["NestJS", "Laravel", "GraphQL", "WebSockets"],
       },
       {
-        label: "FRONTEND",
+        label: "Frontend",
         items: ["React", "Next.js", "Tailwind CSS"],
       },
       {
-        label: "WEB3",
-        items: ["Solidity", "ethers.js", "viem", "Smart Contracts", "DeFi Protocols"],
+        label: "Web3",
+        items: ["Solidity", "ethers.js", "Smart Contracts"],
       },
       {
-        label: "INFRA",
-        items: ["Docker", "Linux", "Bash", "CI/CD", "Server Management"],
+        label: "Infra",
+        items: ["Docker", "Linux", "CI/CD", "Server Management"],
       },
       {
-        label: "DATABASES",
-        items: ["PostgreSQL", "MariaDB", "SQLite", "Redis", "pgvector", "Qdrant"],
+        label: "Databases",
+        items: ["PostgreSQL", "MariaDB", "SQLite", "Redis"],
       },
       {
-        label: "EMERGING",
-        items: ["AI Agents", "Evals", "Voice AI", "Blockchain Bots", "Trading Systems"],
+        label: "Emerging",
+        items: ["AI Agents", "Blockchain Bots", "Trading Systems"],
       },
     ],
   },
