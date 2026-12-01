@@ -55,7 +55,7 @@ export const es = {
         tags: [],
       },
       {
-        period: "nov 2022 — ene 2025",
+        period: "nov 2022 — oct 2024",
         title: "Desarrollador Full Stack",
         meta: "Freelance · Autónomo · En remoto",
         tags: [],
@@ -190,7 +190,7 @@ export const en: Dictionary = {
         tags: [],
       },
       {
-        period: "Nov 2022 — Jan 2025",
+        period: "Nov 2022 — Oct 2024",
         title: "Full Stack Developer",
         meta: "Freelance · Self-employed · Remote",
         tags: [],
