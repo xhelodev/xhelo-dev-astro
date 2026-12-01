@@ -138,7 +138,7 @@ export const es = {
   contact: {
     heading: "¿Conversamos sobre un rol o proyecto?",
     subheading: "Respondo en menos de 24 h por correo o agendando una llamada de 15 min.",
-    email: "marcelo@xhelo.dev",
+    email: "hi@xhelo.dev",
     copied: "Copiado ✓",
     send: "Enviar mensaje",
     copyAria: "Copiar correo electrónico",
@@ -290,7 +290,7 @@ export const en: Dictionary = {
   contact: {
     heading: "Shall we talk about a role or project?",
     subheading: "I reply within 24 h by email or a scheduled 15-min call.",
-    email: "marcelo@xhelo.dev",
+    email: "hi@xhelo.dev",
     copied: "Copied ✓",
     send: "Send message",
     copyAria: "Copy email address",
