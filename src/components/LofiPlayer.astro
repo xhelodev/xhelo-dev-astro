@@ -13,45 +13,6 @@
   <div class="max-w-2xl mx-auto px-4 sm:px-6 py-2 flex flex-col gap-2">
     <!-- Primary single row -->
     <div class="flex items-center justify-between gap-2 min-h-8">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div id="lofi-eq" class="eq-bars flex items-end gap-[3px] h-4 shrink-0" aria-hidden="true">
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-        </div>
-        <span
-          id="lofi-brand"
-          class="font-pixel-label text-xs text-[var(--accent)] shrink-0"
-          title="Sintetizador 16-bit Web Audio en tiempo real · MIDI generado por IA · cero archivos de audio"
-        >16-BIT RADIO</span>
-        <button
-          id="lofi-track"
-          type="button"
-          title="Copiar link de esta pista"
-          class="hidden inline-flex items-center gap-1.5 font-pixel-label text-xs text-[var(--fg)] truncate hover:text-[var(--accent)] transition-colors min-h-8 py-0.5 max-w-full"
-        >
-          <span id="lofi-track-text" class="truncate">—</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="shrink-0 opacity-60"
-            aria-hidden="true"
-          >
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-          </svg>
-        </button>
-        <span id="lofi-time" class="hidden text-xs text-[var(--fg-faint)] tabular-nums shrink-0">0:00 / 0:00</span>
-      </div>
-
       <div class="flex items-center gap-1 shrink-0">
         <span id="lofi-status" role="status" aria-live="polite" class="font-pixel-label text-[10px] text-[var(--fg-faint)] shrink-0 hidden mr-1"></span>
 
@@ -150,8 +111,6 @@
   const I18N = {
     es: {
       playerAria: "Reproductor de música",
-      radioTitle: "Sintetizador 16-bit Web Audio en tiempo real · MIDI generado por IA · cero archivos de audio",
-      shareTitle: "Copiar link de esta pista",
       prev: "Pista anterior",
       next: "Siguiente pista",
       play: "Reproducir",
@@ -176,20 +135,13 @@
       noResponse: "SIN RESPUESTA",
       ready: "LISTO",
       netError: "ERROR DE RED",
-      linkCopied: "LINK COPIADO",
-      copyFailed: "NO SE PUDO COPIAR",
-      saving: "GUARDANDO...",
-      tooFast: "DEMASIADO RÁPIDO",
       noCache: "SIN CACHE",
-      saveError: "ERROR AL GUARDAR",
       sharedTrack: "PISTA COMPARTIDA",
       expiredTrack: "PISTA EXPIRADA",
       loadError: "ERROR AL CARGAR",
     },
     en: {
       playerAria: "Music player",
-      radioTitle: "Real-time 16-bit Web Audio synth · AI-generated MIDI · zero audio files",
-      shareTitle: "Copy link to this track",
       prev: "Previous track",
       next: "Next track",
       play: "Play",
@@ -214,12 +166,7 @@
       noResponse: "NO RESPONSE",
       ready: "READY",
       netError: "NETWORK ERROR",
-      linkCopied: "LINK COPIED",
-      copyFailed: "COPY FAILED",
-      saving: "SAVING...",
-      tooFast: "TOO FAST",
       noCache: "NO CACHE",
-      saveError: "SAVE ERROR",
       sharedTrack: "SHARED TRACK",
       expiredTrack: "TRACK EXPIRED",
       loadError: "LOAD ERROR",
@@ -246,12 +193,7 @@
   function initPlayer(): void {
   const els = {
     player: requireEl<HTMLElement>("lofi-player"),
-    brand: requireEl<HTMLElement>("lofi-brand"),
-    eq: requireEl<HTMLElement>("lofi-eq"),
     progress: requireEl<HTMLElement>("lofi-progress"),
-    track: requireEl<HTMLButtonElement>("lofi-track"),
-    trackText: requireEl<HTMLElement>("lofi-track-text"),
-    time: requireEl<HTMLElement>("lofi-time"),
     transport: requireEl<HTMLElement>("lofi-transport"),
     play: requireEl<HTMLButtonElement>("lofi-play"),
     prev: requireEl<HTMLButtonElement>("lofi-prev"),
@@ -301,7 +243,6 @@
   let fx: FxSettings = { ...DEFAULT_FX, volume: initialVolume };
   let playing = false;
   let generating = false;
-  let sharing = false;
   let promptOpen = false;
 
   // Track history for prev/next navigation (AI tracks and restored shares;
@@ -315,17 +256,8 @@
   let startedAt = 0;
   let timeTimer: ReturnType<typeof setInterval> | null = null;
 
-  function trackName(): string {
-    return track ? `${track.seed.toUpperCase()}.MOD` : "PROMPT.MOD";
-  }
-
   function loopSeconds(): number {
     return track ? (track.bars * 4 * 60) / track.bpm : 0;
-  }
-
-  function fmt(seconds: number): string {
-    const s = Math.max(0, Math.floor(seconds));
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   }
 
   function setPromptOpen(open: boolean, focusInput = false): void {
@@ -340,33 +272,20 @@
     }
   }
 
-  function renderTrackInfo(): void {
-    if (!track) {
-      els.trackText.textContent = "—";
-      return;
-    }
-    els.trackText.textContent = `${trackName()} · ${track.bpm} BPM · ${track.key}`;
-    els.track.title = t().shareTitle;
-  }
-
   function renderTime(): void {
     if (!track) {
-      els.time.textContent = "0:00 / 0:00";
       els.progress.style.width = "0%";
       return;
     }
     const total = loopSeconds();
     const current = playing ? (elapsedMs + (performance.now() - startedAt)) / 1000 : elapsedMs / 1000;
     const looped = current % total;
-    els.time.textContent = `${fmt(looped)} / ${fmt(total)}`;
     els.progress.style.width = `${Math.min(100, (looped / total) * 100)}%`;
   }
 
   function applyI18n(): void {
     const copy = t();
     els.player.setAttribute("aria-label", copy.playerAria);
-    els.brand.title = copy.radioTitle;
-    els.track.title = copy.shareTitle;
     els.prev.setAttribute("aria-label", copy.prev);
     els.prev.title = copy.prev;
     els.next.setAttribute("aria-label", copy.next);
@@ -420,7 +339,6 @@
     els.iconPlay.classList.toggle("hidden", playing);
     els.iconPause.classList.toggle("hidden", !playing);
     els.play.setAttribute("aria-label", playing ? t().pause : t().play);
-    els.eq.classList.toggle("eq-playing", playing);
     if (playing) {
       startedAt = performance.now();
       if (timeTimer === null) timeTimer = setInterval(renderTime, 500);
@@ -487,7 +405,6 @@
   function loadEntry(entry: HistoryEntry): void {
     track = entry.track;
     elapsedMs = 0;
-    renderTrackInfo();
     renderTime();
     syncTrackUrl(entry.shareId);
     engine?.setTrack(track);
@@ -499,11 +416,6 @@
   function updateNavUI(): void {
     const hasTrack = track !== null;
     els.transport.classList.toggle("hidden", !hasTrack);
-    els.track.classList.toggle("hidden", !hasTrack);
-    els.time.classList.toggle("md:inline", hasTrack);
-    // Keep "16-BIT RADIO" visible on mobile while idle, hide on small screens once track takes space.
-    els.brand.classList.toggle("hidden", hasTrack);
-    els.brand.classList.toggle("sm:inline", hasTrack);
     // Show "BUSCAR" / "SEARCH" text while idle, compact icon-only once transport controls appear.
     els.searchLabel.classList.toggle("hidden", hasTrack);
     els.play.disabled = !hasTrack;
@@ -629,59 +541,6 @@
     });
   });
 
-  function copyShareLink(): void {
-    void navigator.clipboard
-      ?.writeText(window.location.href)
-      .then(() => {
-        els.trackText.textContent = t().linkCopied;
-        window.setTimeout(() => renderTrackInfo(), 1200);
-      })
-      .catch(() => {
-        // Clipboard denied: the address bar still holds the `?t=` link.
-        setStatus(t().copyFailed, true);
-      });
-  }
-
-  // Share button (S11): first click saves the track to the cache and copies
-  // the `?t=<id>` link; later clicks copy directly.
-  els.track.addEventListener("click", () => {
-    if (!track || sharing) return;
-    const entry = historyEntries[historyIndex];
-    if (!entry) return;
-
-    void (async () => {
-      if (entry.shareId) {
-        copyShareLink();
-        return;
-      }
-      sharing = true;
-      els.trackText.textContent = t().saving;
-      try {
-        const res = await fetch("/api/tracks", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ track: entry.track }),
-        });
-        const payload = (await res.json().catch(() => ({}))) as { id?: string; error?: string };
-        if (!res.ok || !payload.id) {
-          setStatus(
-            res.status === 429 ? t().tooFast : res.status === 503 ? t().noCache : t().saveError,
-            true,
-          );
-          return;
-        }
-        entry.shareId = payload.id;
-        syncTrackUrl(entry.shareId);
-        copyShareLink();
-      } catch {
-        setStatus(t().netError, true);
-      } finally {
-        sharing = false;
-        renderTrackInfo();
-      }
-    })();
-  });
-
   els.mute.addEventListener("click", () => {
     setVolume(fx.volume <= 0.001 ? lastNonZeroVolume : 0);
   });
@@ -723,7 +582,6 @@
   document.addEventListener("lofi:toggle", onLofiToggle);
 
   applyI18n();
-  renderTrackInfo();
   updateFxUI();
   updatePlayingUI();
   updateNavUI();
