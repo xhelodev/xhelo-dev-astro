@@ -103,7 +103,7 @@ export const es = {
     categories: [
       {
         label: "AI & LLMs",
-        items: ["MCP"],
+        items: ["Skills", "MCP"],
       },
       {
         label: "Core",
@@ -255,7 +255,7 @@ export const en: Dictionary = {
     categories: [
       {
         label: "AI & LLMs",
-        items: ["MCP"],
+        items: ["Skills", "MCP"],
       },
       {
         label: "Core",
