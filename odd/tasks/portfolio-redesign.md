@@ -59,3 +59,4 @@ radio toggle, add a lightweight `/en` route.
 - L17: "y quita core" — the Core category (Node.js) is removed from the stack matrix.
 - L18: "comence en mayo en banexcoin" — Banexcoin period becomes "may 2025 — Presente" / "May 2025 — Present".
 - L19: "quita Blockchain Bots, Trading Systems y AI Agents; muévelo a AI and LLMs" — Emerging category removed (all three items dropped), AI Agents moved into AI & LLMs → [Skills, MCP, AI Agents].
+- L20: "16-BIT RADIO — se repite 2 veces" — the LofiPlayer brand span (duplicate of the header radio button) is removed along with its script hooks; the eq bars keep the visual identity and the track name still appears once a track exists. Header keeps the single "16-BIT RADIO — OFF/LIVE" control.

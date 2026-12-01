@@ -20,11 +20,6 @@
           <span class="eq-bar"></span>
           <span class="eq-bar"></span>
         </div>
-        <span
-          id="lofi-brand"
-          class="font-pixel-label text-xs text-[var(--accent)] shrink-0"
-          title="Sintetizador 16-bit Web Audio en tiempo real · MIDI generado por IA · cero archivos de audio"
-        >16-BIT RADIO</span>
         <button
           id="lofi-track"
           type="button"
@@ -150,7 +145,6 @@
   const I18N = {
     es: {
       playerAria: "Reproductor de música",
-      radioTitle: "Sintetizador 16-bit Web Audio en tiempo real · MIDI generado por IA · cero archivos de audio",
       shareTitle: "Copiar link de esta pista",
       prev: "Pista anterior",
       next: "Siguiente pista",
@@ -188,7 +182,6 @@
     },
     en: {
       playerAria: "Music player",
-      radioTitle: "Real-time 16-bit Web Audio synth · AI-generated MIDI · zero audio files",
       shareTitle: "Copy link to this track",
       prev: "Previous track",
       next: "Next track",
@@ -246,7 +239,6 @@
   function initPlayer(): void {
   const els = {
     player: requireEl<HTMLElement>("lofi-player"),
-    brand: requireEl<HTMLElement>("lofi-brand"),
     eq: requireEl<HTMLElement>("lofi-eq"),
     progress: requireEl<HTMLElement>("lofi-progress"),
     track: requireEl<HTMLButtonElement>("lofi-track"),
@@ -365,7 +357,6 @@
   function applyI18n(): void {
     const copy = t();
     els.player.setAttribute("aria-label", copy.playerAria);
-    els.brand.title = copy.radioTitle;
     els.track.title = copy.shareTitle;
     els.prev.setAttribute("aria-label", copy.prev);
     els.prev.title = copy.prev;
@@ -501,9 +492,6 @@
     els.transport.classList.toggle("hidden", !hasTrack);
     els.track.classList.toggle("hidden", !hasTrack);
     els.time.classList.toggle("md:inline", hasTrack);
-    // Keep "16-BIT RADIO" visible on mobile while idle, hide on small screens once track takes space.
-    els.brand.classList.toggle("hidden", hasTrack);
-    els.brand.classList.toggle("sm:inline", hasTrack);
     // Show "BUSCAR" / "SEARCH" text while idle, compact icon-only once transport controls appear.
     els.searchLabel.classList.toggle("hidden", hasTrack);
     els.play.disabled = !hasTrack;
