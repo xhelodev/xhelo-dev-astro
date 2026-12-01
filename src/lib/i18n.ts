@@ -106,10 +106,6 @@ export const es = {
         items: ["Skills", "MCP"],
       },
       {
-        label: "Core",
-        items: ["Node.js"],
-      },
-      {
         label: "Backend",
         items: ["NestJS", "Laravel", "GraphQL", "WebSockets"],
       },
@@ -256,10 +252,6 @@ export const en: Dictionary = {
       {
         label: "AI & LLMs",
         items: ["Skills", "MCP"],
-      },
-      {
-        label: "Core",
-        items: ["Node.js"],
       },
       {
         label: "Backend",
