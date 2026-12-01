@@ -60,3 +60,5 @@ radio toggle, add a lightweight `/en` route.
 - L18: "comence en mayo en banexcoin" — Banexcoin period becomes "may 2025 — Presente" / "May 2025 — Present".
 - L19: "quita Blockchain Bots, Trading Systems y AI Agents; muévelo a AI and LLMs" — Emerging category removed (all three items dropped), AI Agents moved into AI & LLMs → [Skills, MCP, AI Agents].
 - L20: "16-BIT RADIO — se repite 2 veces" — the LofiPlayer brand span (duplicate of the header radio button) is removed along with its script hooks; the eq bars keep the visual identity and the track name still appears once a track exists. Header keeps the single "16-BIT RADIO — OFF/LIVE" control.
+- L21: "dejalo como antes <span class='font-pixel-label text-xs...'>16-BIT RADIO</span>" — the player bar brand is RESTORED exactly as before (pixel font, accent color, tooltip, i18n title); the header radio keeps its pixel-font label too. User accepts the label showing in both places.
+- L22: "con la fuente vieja" — header radio label goes back to its old DM Mono (font-mono text-mono-sm); the player bar keeps the Silkscreen brand. The two 16-BIT RADIO texts are visually distinct again.

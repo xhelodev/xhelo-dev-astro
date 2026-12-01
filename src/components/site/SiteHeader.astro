@@ -36,12 +36,12 @@ const langs: Array<{ id: Lang; label: string }> = [
       class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm border border-border bg-card text-muted-foreground hover:text-foreground transition-colors duration-120 ease-out"
     >
       <Icon name="material-symbols:graphic-eq" class="text-[16px] text-primary" aria-hidden="true" />
-      <span class="font-pixel-label text-xs whitespace-nowrap">{t.header.radio.label}</span>
+      <span class="font-mono text-mono-sm whitespace-nowrap">{t.header.radio.label}</span>
       <span
         id="radio-state"
         data-off={t.header.radio.off}
         data-live={t.header.radio.live}
-        class="font-pixel-label text-xs text-outline whitespace-nowrap"
+        class="font-mono text-mono-sm text-outline whitespace-nowrap"
       >{t.header.radio.off}</span>
     </button>
 
