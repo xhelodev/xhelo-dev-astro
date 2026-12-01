@@ -15,7 +15,7 @@ radio toggle, add a lightweight `/en` route.
 - S7: Hero status badge verbatim: "Disponible · Roles Senior & Proyectos Freelance"; side note "UTC-3 · Remoto Global".
 - S8: Hero name "Marcelo Aguirre"; tagline "Fullstack & AI Engineer · TypeScript Specialist · Sistemas LLM & Web3".
 - S9: Hero bio verbatim ES: "Diseño y llevo a producción arquitecturas de extremo a extremo en TypeScript, agentes autónomos con RAG/MCP e infraestructura Web3. Más de 6 años ayudando a equipos de ingeniería a escalar productos críticos y a founders a lanzar MVPs robustos."
-- S10: CTAs verbatim ES: "Agendar llamada", "Descargar CV (PDF)", "Coordinar entrevista técnica", "Cotizar proyecto o consultoría", "Enviar mensaje"; contact email "hi@xhelo.dev" (supersedes mock's marcelo@ per L15). ("Solicitar arquitectura similar" and "CV completo (ES / EN)" removed with the case-studies section and per L9.)
+- S10: CTAs verbatim ES: "Agendar llamada", "Coordinar entrevista técnica", "Cotizar proyecto o consultoría", "Enviar mensaje"; contact email "hi@xhelo.dev" (supersedes mock's marcelo@ per L15). ("Solicitar arquitectura similar", "CV completo (ES / EN)" and "Descargar CV (PDF)" removed per L8/L9/L24.)
 - S11: Header radio shows "16-BIT RADIO" with state suffix "— OFF" / "— LIVE"; toggling reveals the player bar and starts playback; state label follows player state.
 - S12: Theme: dark-first default, `.dark` class on `<html>`, persisted in localStorage, no flash (inline head script), respects prefers-reduced-motion for surfaces.
 - S13: Copy-email button copies "hi@xhelo.dev" (supersedes mock per L15) and shows "Copiado ✓" for ~1.8s, then restores the address.
@@ -62,3 +62,5 @@ radio toggle, add a lightweight `/en` route.
 - L20: "16-BIT RADIO — se repite 2 veces" — the LofiPlayer brand span (duplicate of the header radio button) is removed along with its script hooks; the eq bars keep the visual identity and the track name still appears once a track exists. Header keeps the single "16-BIT RADIO — OFF/LIVE" control.
 - L21: "dejalo como antes <span class='font-pixel-label text-xs...'>16-BIT RADIO</span>" — the player bar brand is RESTORED exactly as before (pixel font, accent color, tooltip, i18n title); the header radio keeps its pixel-font label too. User accepts the label showing in both places.
 - L22: "con la fuente vieja" — header radio label goes back to its old DM Mono (font-mono text-mono-sm); the player bar keeps the Silkscreen brand. The two 16-BIT RADIO texts are visually distinct again.
+- L23: "quita este <div class='flex items-center gap-2.5 min-w-0'>…</div>" — the player bar's left group is removed entirely (eq bars, 16-BIT RADIO brand, track share button, time display) with its script hooks; progress bar, transport, status, search and chips stay. Share/time features recoverable from git history.
+- L24: "quita el boton de Descargar CV (PDF)" — hero keeps only "Agendar llamada".

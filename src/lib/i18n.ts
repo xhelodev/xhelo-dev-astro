@@ -30,7 +30,6 @@ export const es = {
     bio: "Diseño y llevo a producción arquitecturas de extremo a extremo en TypeScript, agentes autónomos con RAG/MCP e infraestructura Web3. Más de 6 años ayudando a equipos de ingeniería a escalar productos críticos y a founders a lanzar MVPs robustos.",
     cta: {
       schedule: "Agendar llamada",
-      cv: "Descargar CV (PDF)",
     },
     socials: {
       github: "GitHub",
@@ -174,7 +173,6 @@ export const en: Dictionary = {
     bio: "I design and take end-to-end architectures to production in TypeScript: autonomous agents with RAG/MCP and Web3 infrastructure. 6+ years helping engineering teams scale critical products and founders launch robust MVPs.",
     cta: {
       schedule: "Book a call",
-      cv: "Download CV (PDF)",
     },
     socials: {
       github: "GitHub",
