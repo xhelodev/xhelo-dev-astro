@@ -58,3 +58,4 @@ radio toggle, add a lightweight `/en` route.
 - L16: "agregue algunos tambien en techstack, no los agregastes" — "Skills" WAS an intended item, not an artifact: AI & LLMs = [Skills, MCP].
 - L17: "y quita core" — the Core category (Node.js) is removed from the stack matrix.
 - L18: "comence en mayo en banexcoin" — Banexcoin period becomes "may 2025 — Presente" / "May 2025 — Present".
+- L19: "quita Blockchain Bots, Trading Systems y AI Agents; muévelo a AI and LLMs" — Emerging category removed (all three items dropped), AI Agents moved into AI & LLMs → [Skills, MCP, AI Agents].

@@ -103,7 +103,7 @@ export const es = {
     categories: [
       {
         label: "AI & LLMs",
-        items: ["Skills", "MCP"],
+        items: ["Skills", "MCP", "AI Agents"],
       },
       {
         label: "Backend",
@@ -124,10 +124,6 @@ export const es = {
       {
         label: "Databases",
         items: ["PostgreSQL", "MariaDB", "SQLite", "Redis"],
-      },
-      {
-        label: "Emerging",
-        items: ["AI Agents", "Blockchain Bots", "Trading Systems"],
       },
     ],
   },
@@ -251,7 +247,7 @@ export const en: Dictionary = {
     categories: [
       {
         label: "AI & LLMs",
-        items: ["Skills", "MCP"],
+        items: ["Skills", "MCP", "AI Agents"],
       },
       {
         label: "Backend",
@@ -272,10 +268,6 @@ export const en: Dictionary = {
       {
         label: "Databases",
         items: ["PostgreSQL", "MariaDB", "SQLite", "Redis"],
-      },
-      {
-        label: "Emerging",
-        items: ["AI Agents", "Blockchain Bots", "Trading Systems"],
       },
     ],
   },
