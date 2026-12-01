@@ -10,7 +10,6 @@ export const es = {
   },
   header: {
     nav: {
-      proyectos: "Proyectos",
       experiencia: "Experiencia",
       servicios: "Servicios",
       stack: "Stack",
@@ -38,42 +37,6 @@ export const es = {
       linkedin: "LinkedIn",
       xTelegram: "X / Telegram",
     },
-  },
-  projects: {
-    heading: "Casos de estudio destacados",
-    subheading: "Sistemas en producción con métricas de arquitectura y retorno de negocio.",
-    count: "3 proyectos seleccionados",
-    cases: [
-      {
-        kicker: "AI SYSTEMS · CLIENTE FINTECH",
-        title: "Orquestador Multi-Agente & Pipeline RAG en Producción",
-        metric: "-62% latencia · 14.2k req/día",
-        challenge:
-          "Unificar 80k+ documentos regulatorios con respuestas auditables y cero alucinaciones críticas para equipos de soporte y compliance.",
-        solution:
-          "Grafo de agentes en LangGraph + MCP, búsqueda híbrida en Qdrant/pgvector y suite de evals continuos en CI/CD.",
-        challengeLabel: "El reto:",
-        solutionLabel: "La solución:",
-        tags: ["TypeScript", "LangGraph", "Qdrant", "NestJS"],
-        cta: "Solicitar arquitectura similar",
-      },
-      {
-        kicker: "WEB3 & DEFI",
-        title: "Motor de Ejecución On-Chain & Bot MEV-Aware",
-        metric: "99.94% uptime",
-        description:
-          "Indexador de eventos EVM en tiempo real con viem, simulación de rutas de liquidez y ejecución automatizada por debajo de 180ms.",
-        tags: ["Solidity", "viem", "Redis"],
-      },
-      {
-        kicker: "FULLSTACK SAAS",
-        title: "Plataforma Voice AI & Dashboard Operativo",
-        metric: "3.4x throughput",
-        description:
-          "Streaming bidireccional por WebSockets para asistentes de voz con panel en Next.js, colas de eventos y observabilidad en Docker.",
-        tags: ["Next.js", "FastAPI", "PostgreSQL"],
-      },
-    ],
   },
   experience: {
     heading: "Experiencia",
@@ -186,7 +149,6 @@ export const en: Dictionary = {
   },
   header: {
     nav: {
-      proyectos: "Projects",
       experiencia: "Experience",
       servicios: "Services",
       stack: "Stack",
@@ -214,42 +176,6 @@ export const en: Dictionary = {
       linkedin: "LinkedIn",
       xTelegram: "X / Telegram",
     },
-  },
-  projects: {
-    heading: "Featured case studies",
-    subheading: "Production systems with architecture metrics and business impact.",
-    count: "3 selected projects",
-    cases: [
-      {
-        kicker: "AI SYSTEMS · FINTECH CLIENT",
-        title: "Multi-Agent Orchestrator & RAG Pipeline in Production",
-        metric: "-62% latency · 14.2k req/day",
-        challenge:
-          "Unify 80k+ regulatory documents with auditable answers and zero critical hallucinations for support and compliance teams.",
-        solution:
-          "Agent graph on LangGraph + MCP, hybrid search on Qdrant/pgvector and a continuous evals suite in CI/CD.",
-        challengeLabel: "The challenge:",
-        solutionLabel: "The solution:",
-        tags: ["TypeScript", "LangGraph", "Qdrant", "NestJS"],
-        cta: "Request a similar architecture",
-      },
-      {
-        kicker: "WEB3 & DEFI",
-        title: "On-Chain Execution Engine & MEV-Aware Bot",
-        metric: "99.94% uptime",
-        description:
-          "Real-time EVM event indexer built with viem, liquidity route simulation and automated execution under 180ms.",
-        tags: ["Solidity", "viem", "Redis"],
-      },
-      {
-        kicker: "FULLSTACK SAAS",
-        title: "Voice AI Platform & Operations Dashboard",
-        metric: "3.4x throughput",
-        description:
-          "Bidirectional WebSocket streaming for voice assistants with a Next.js panel, event queues and Docker observability.",
-        tags: ["Next.js", "FastAPI", "PostgreSQL"],
-      },
-    ],
   },
   experience: {
     heading: "Experience",
