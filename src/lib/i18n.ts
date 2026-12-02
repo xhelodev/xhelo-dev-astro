@@ -6,7 +6,7 @@ export const es = {
   meta: {
     title: "Marcelo Aguirre — Fullstack & AI Engineer | xhelo.dev",
     description:
-      "Fullstack & AI Engineer · TypeScript Specialist · Sistemas LLM, agentes & Web3. Arquitecturas end-to-end, pipelines RAG y protocolos DeFi en producción.",
+      "Fullstack & AI Engineer · TypeScript Specialist · Sistemas LLM & Web3. Arquitecturas end-to-end y soluciones a medida en producción.",
   },
   header: {
     nav: {
@@ -23,11 +23,10 @@ export const es = {
     themeToggle: { aria: "Cambiar tema claro u oscuro" },
   },
   hero: {
-    status: "Disponible · Roles Senior & Proyectos Freelance",
     timezone: "UTC-3 · Remoto Global",
     name: "Marcelo Aguirre",
     tagline: "Fullstack & AI Engineer · TypeScript Specialist · Sistemas LLM & Web3",
-    bio: "Diseño y llevo a producción arquitecturas de extremo a extremo en TypeScript, agentes autónomos con RAG/MCP e infraestructura Web3. Más de 6 años ayudando a equipos de ingeniería a escalar productos críticos y a founders a lanzar MVPs robustos.",
+    bio: "Llevo a producción arquitecturas de extremo a extremo en TypeScript e infraestructura Web3. Más de 6 años ayudando a equipos de ingeniería a escalar productos críticos y a founders a lanzar MVPs robustos.",
     cta: {
       schedule: "Agendar llamada",
     },
@@ -86,10 +85,10 @@ export const es = {
       {
         kicker: "PARA FOUNDERS & CLIENTES",
         title: "Proyectos Freelance & MVPs",
-        sub: "Alcance cerrado por hitos · 2 a 6 semanas",
+        sub: "Alcance cerrado por hitos",
         bullets: [
-          "Agentes autónomos, pipelines RAG y herramientas internas con LLMs listos para uso real.",
-          "Bots de trading, integraciones DeFi/wallets y smart contracts en ecosistemas EVM.",
+          "Soluciones y automatizaciones a medida, listas para uso real.",
+          "Integraciones con las plataformas y herramientas que tu negocio ya usa.",
           "Entregables semanales desplegados, código limpio documentado y traspaso sin lock-in.",
         ],
         cta: "Cotizar proyecto o consultoría",
@@ -149,7 +148,7 @@ export const en: Dictionary = {
   meta: {
     title: "Marcelo Aguirre — Fullstack & AI Engineer | xhelo.dev",
     description:
-      "Fullstack & AI Engineer · TypeScript Specialist · LLM systems, agents & Web3. End-to-end architectures, RAG pipelines and DeFi protocols in production.",
+      "Fullstack & AI Engineer · TypeScript Specialist · LLM systems & Web3. End-to-end architectures and custom solutions in production.",
   },
   header: {
     nav: {
@@ -166,11 +165,10 @@ export const en: Dictionary = {
     themeToggle: { aria: "Toggle light and dark theme" },
   },
   hero: {
-    status: "Available · Senior Roles & Freelance Projects",
     timezone: "UTC-3 · Remote Global",
     name: "Marcelo Aguirre",
     tagline: "Fullstack & AI Engineer · TypeScript Specialist · LLM & Web3 Systems",
-    bio: "I design and take end-to-end architectures to production in TypeScript: autonomous agents with RAG/MCP and Web3 infrastructure. 6+ years helping engineering teams scale critical products and founders launch robust MVPs.",
+    bio: "I take end-to-end TypeScript architectures and Web3 infrastructure to production. 6+ years helping engineering teams scale critical products and founders launch robust MVPs.",
     cta: {
       schedule: "Book a call",
     },
@@ -229,10 +227,10 @@ export const en: Dictionary = {
       {
         kicker: "FOR FOUNDERS & CLIENTS",
         title: "Freelance Projects & MVPs",
-        sub: "Fixed scope by milestone · 2 to 6 weeks",
+        sub: "Fixed scope by milestone",
         bullets: [
-          "Autonomous agents, RAG pipelines and LLM-powered internal tools ready for real use.",
-          "Trading bots, DeFi/wallet integrations and smart contracts on EVM ecosystems.",
+          "Custom solutions and automations ready for real use.",
+          "Integrations with the platforms and tools your business already uses.",
           "Weekly deployed deliverables, clean documented code and lock-in-free handover.",
         ],
         cta: "Quote a project or consulting",

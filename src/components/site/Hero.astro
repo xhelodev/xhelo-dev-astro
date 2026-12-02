@@ -1,8 +1,7 @@
 ---
-// Dual-audience hero: availability, identity, bio, CTAs, socials.
+// Dual-audience hero: identity, bio, CTAs, socials.
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
-import Badge from "../ui/badge.astro";
 import Button from "../ui/button.astro";
 import type { Dictionary } from "../../lib/i18n";
 import heroPhoto from "../../assets/hero-photo.jpeg";
@@ -15,11 +14,7 @@ const { t } = Astro.props;
 ---
 
 <section aria-labelledby="hero-name" class="flex flex-col gap-gutter-lg pt-2">
-  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
-    <Badge variant="status" role="status">
-      <span class="size-2 rounded-full bg-success" aria-hidden="true"></span>
-      {t.hero.status}
-    </Badge>
+  <div class="flex flex-wrap items-center justify-end gap-gutter-md">
     <span class="font-mono text-mono-sm text-muted-foreground">{t.hero.timezone}</span>
   </div>
 
