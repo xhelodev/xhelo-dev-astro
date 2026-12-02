@@ -43,6 +43,44 @@ const { title, description, lang } = Astro.props;
         document.addEventListener("astro:after-swap", apply);
       })();
     </script>
+    <script is:inline>
+      // First-visit language pick (contract + tests: src/lib/lang-redirect.ts —
+      // keep both in sync). Only when no choice is stored yet, match the
+      // browser's language preferences against the site languages and
+      // redirect once. Crawlers keep the canonical URL; if localStorage is
+      // unavailable we never redirect, so there is no loop.
+      (function () {
+        try {
+          var KEY = "xhelo-lang";
+          if (localStorage.getItem(KEY) !== null) return;
+          var current = document.documentElement.lang || "es";
+          if (/bot|crawl|spider|slurp|bing|yandex|facebook|twitter|linkedin|pinterest|whatsapp|telegram|slack/i.test(navigator.userAgent)) {
+            localStorage.setItem(KEY, current);
+            return;
+          }
+          var langs = (navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language]
+          ).filter(Boolean);
+          var detected = "es";
+          for (var i = 0; i < langs.length; i++) {
+            var primary = String(langs[i]).trim().toLowerCase().split("-")[0];
+            if (primary === "es" || primary === "en") {
+              detected = primary;
+              break;
+            }
+          }
+          // Mark the decision before redirecting: even if the navigation is
+          // interrupted, the first visit is already consumed.
+          localStorage.setItem(KEY, detected);
+          if (detected !== current) {
+            location.replace((detected === "en" ? "/en" : "/") + location.hash);
+          }
+        } catch (err) {
+          /* No storage access (blocked/quirky browsers): keep the default page. */
+        }
+      })();
+    </script>
     <ClientRouter />
   </head>
 
